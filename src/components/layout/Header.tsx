@@ -37,8 +37,10 @@ export const Header: React.FC = () => {
     switch (view) {
       case 'notes':
         return 'Notes'
-      case 'todos':
-        return 'To-Dos'
+      // case 'todos':
+      //   return 'To-Dos'
+      case 'tracker':
+        return 'Daily-Do'
       case 'courses':
         return 'Course Tracker'
       case 'media':
@@ -52,7 +54,9 @@ export const Header: React.FC = () => {
 
   const getActionLabel = () => {
     switch (activeView) {
-      case 'todos':
+      // case 'todos':
+      //   return 'New Task'
+      case 'tracker':
         return 'New Task'
       case 'courses':
         return 'Add Course'
