@@ -17,7 +17,6 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     returnToNotesGrid,
     returnToCoursesDashboard,
   } = useUI()
-  const isNotesView = activeView === 'notes'
 
   // Match Android status bar to MatchaNotes warm ceramic canvas
   useEffect(() => {
@@ -59,8 +58,8 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         {/* Subtle offline / syncing bar (hidden when online & synced) */}
         <SyncStatusBar />
 
-        {/* Header scoped to Notes grid view */}
-        {isNotesView && !isNoteFullscreen && <Header />}
+        {/* Unified Header across all feature pages (hidden in full-screen note/course editors) */}
+        {!isNoteFullscreen && <Header />}
 
         {/* Main Scrollable View Area */}
         <main className="flex-1 overflow-y-auto overscroll-y-contain momentum-scroll pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] focus:outline-none">
